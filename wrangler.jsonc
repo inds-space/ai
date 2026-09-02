@@ -23,6 +23,9 @@
     }
   ],
   "ai": { "binding": "AI", "remote": true },
+  "services": [
+    { "binding": "CONTEXT_MCP", "service": "inds-space-context-hq" }
+  ],
   "observability": {
     "enabled": true,
     "head_sampling_rate": 1

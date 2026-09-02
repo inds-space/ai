@@ -37,7 +37,21 @@ The unified API accepts normal non-streaming Chat Completions fields plus:
 
 Copy `.dev.vars.example` to `.dev.vars` for local work. For Cloudflare, set every credential with the interactive `wrangler secret put NAME` command; do not put secrets in `wrangler.jsonc`.
 
-The MCP connection requires a Cloudflare Access service token named with the prefix, for example `inds-space-ai-agent-mcp`, and a Service Auth allow policy on the existing `IND's Space Context MCP` Access application. Store its values as `CF_ACCESS_CLIENT_ID` and `CF_ACCESS_CLIENT_SECRET`.
+The MCP connection uses a **service binding**, not an Access service token.
+
+`context.inds.space` is behind Cloudflare Access, and Access is an edge product:
+it inspects traffic entering Cloudflare. A service binding never enters, so this
+Worker cannot obtain an Access JWT however it asks. The documented workaround is
+a service token — a credential a human creates in a dashboard, then stores, then
+rotates.
+
+The binding needs none of that: the call never leaves Cloudflare, there is no
+third credential to leak, and it is faster. `CONTEXT_MCP` is declared in
+`wrangler.jsonc`, and `INTERNAL_SERVICE_SECRET` — the same value on both
+Workers — is what the MCP Worker checks in place of an Access JWT.
+
+`CF_ACCESS_CLIENT_ID` and `CF_ACCESS_CLIENT_SECRET` remain supported as a
+fallback for anywhere the binding does not exist, such as local `wrangler dev`.
 
 ## Validate
 

@@ -17,6 +17,10 @@ export type AppEnv = Env & {
   OLLAMA_API_KEY?: string;
   CF_ACCESS_CLIENT_ID?: string;
   CF_ACCESS_CLIENT_SECRET?: string;
+  /** IND's Space MCP, bound directly. Preferred over the Access service token. */
+  CONTEXT_MCP?: Fetcher;
+  /** What that Worker checks in place of an Access JWT. */
+  INTERNAL_SERVICE_SECRET?: string;
 };
 
 export type Role = "system" | "user" | "assistant" | "tool";
