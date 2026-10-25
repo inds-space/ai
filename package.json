@@ -21,10 +21,14 @@
     "@types/node": "^26.4.1",
     "typescript": "latest",
     "vitest": "latest",
-    "wrangler": "latest"
+    "wrangler": "latest",
+    "vite": "8.3.5"
   },
   "allowScripts": {
     "esbuild@0.28.1": true,
     "workerd@1.20260831.1": true
+  },
+  "overrides": {
+    "undici": "7.30.1"
   }
 }
