@@ -1,0 +1,33 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "inds-space-ai-agent",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-09-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "rules": [
+    { "type": "Text", "globs": ["**/SYSTEM_PROMPT.md"], "fallthrough": true }
+  ],
+  "vars": {
+    "DEFAULT_MODEL": "cf/glm-5.3-flash",
+    "MCP_URL": "https://mcp.example.com/mcp",
+    "DISCORD_APPLICATION_ID": "REPLACE_WITH_DISCORD_APPLICATION_ID",
+    "DISCORD_PUBLIC_KEY": "REPLACE_WITH_DISCORD_PUBLIC_KEY",
+    "DISCORD_OWNER_USER_ID": "REPLACE_WITH_DISCORD_OWNER_USER_ID"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "inds-space-ai-agent-db",
+      "database_id": "REPLACE_WITH_D1_DATABASE_ID",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "ai": { "binding": "AI", "remote": true },
+  "services": [
+    { "binding": "CONTEXT_MCP", "service": "REPLACE_WITH_MCP_WORKER_NAME" }
+  ],
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1
+  }
+}
